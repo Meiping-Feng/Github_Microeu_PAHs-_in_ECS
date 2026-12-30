@@ -1,0 +1,5 @@
+"group","n_per_group","observed_lower","observed_higher","lower_median","lower_lo","lower_hi","higher_median","higher_lo","higher_hi","prop_higher_gt_lower"
+"all",9,4,24,6,4,10,33,19,53.05,1
+"autotroph",9,0,7,1,0,4,7,2,13,0.943943943943944
+"heterotroph",9,4,11,5,3,8,17,9,27,0.996996996996997
+"mixotroph",9,0,6,0,0,1,7,4,11,1

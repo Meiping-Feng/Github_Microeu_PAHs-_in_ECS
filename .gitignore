@@ -1,0 +1,7 @@
+# R session files and knit output
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+Code/*.html
+Code/*_files/

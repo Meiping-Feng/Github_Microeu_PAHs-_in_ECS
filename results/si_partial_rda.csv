@@ -1,0 +1,2 @@
+"response","conditions","F","df","df_residual","p","constrained_over_total","constrained_over_conditioned_residual","adj_r2"
+"Hellinger-transformed within-core shares of autotrophs, heterotrophs, mixotrophs","lon + lat + TOC_pct",9.07127777023794,1,24,0.001,0.218796969779493,0.274294747038819,0.218038483957697

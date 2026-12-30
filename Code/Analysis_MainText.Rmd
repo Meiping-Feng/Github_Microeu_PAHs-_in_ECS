@@ -1,0 +1,552 @@
+---
+title: "Microeukaryotes and PAHs in the East China Sea: main-text figures"
+author: "Meiping Feng"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 2
+---
+
+```{=html}
+<!--
+  Fig. 2-5. Fig. 6 and Fig. 7 have their own scripts; see README.md.
+  All objects come from Code/functions.R, which reads only the start data in data/.
+  Numbers shown in the figures are also written to results/ as CSV.
+
+  Conventions
+    - Community turnover uses genus-level Bray-Curtis dissimilarities.
+    - Core analyses use the genus-level trophic labels (primary_trophic_mode).
+    - Ordination axes are sign-flipped for display only, so that PCoA1 increases
+      with HMW PAHs and PCoA2 with water depth; no statistic changes.
+-->
+```
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+source(here::here("Code", "functions.R"), encoding = "UTF-8")
+knitr::opts_knit$set(root.dir = here::here())
+RES_DIR <- here::here("results")
+dir.create(RES_DIR, showWarnings = FALSE)
+write_res <- function(x, name) write.csv(x, file.path(RES_DIR, paste0(name, ".csv")), row.names = FALSE)
+
+TITLE_COL <- "#333333"
+PAL_PAH   <- c("#2166AC", "#92C5DE", "#F4A582", "#B2182B")    # low -> high PAH
+SHAPE_VAL <- c(low = 21, mid = 24, high = 25)                 # shallow / mid / deep
+TROPH_FILL <- c(autotroph = "#1B9E77", heterotroph = "#7570B3", mixotroph = "#E6AB02")
+UNIT_LAB  <- expression("ng g"^-1 * " dw")
+HMW_LAB   <- expression("HMW PAHs (ng g"^-1 * " dw)")
+panel_theme <- theme_bw(base_size = 11) +
+  theme(plot.title = element_text(face = "bold", color = TITLE_COL, size = 11),
+        panel.grid.minor = element_blank())
+```
+
+# Fig. 2
+
+```{r fig2_compute}
+sel <- CORE$selection
+core_genera <- colnames(CORE$genus)
+write_res(data.frame(
+  core_otus = sel$cutoff, core_genera = length(core_genera),
+  bray_curtis_r_at_cutoff = sel$ev_at_cutoff,
+  core_genus_read_share = sum(GENUS_RARE[, core_genera]) / sum(GENUS_RARE)), "fig2_core")
+
+# Stations ordered by HMW PAHs, lowest at the top.
+site_ord <- EN$Site[order(EN$HMW)]
+
+# Stacked within-core relative abundance for one grouping of the core OTUs.
+core_share <- function(group, top_n = Inf) {
+  tab <- t(rowsum(t(CORE$rarC), group = group))
+  tab <- tab / rowSums(tab)
+  if (ncol(tab) > top_n) {
+    keep <- names(sort(colMeans(tab), decreasing = TRUE))[seq_len(top_n)]
+    tab  <- cbind(tab[, keep], Others = rowSums(tab[, !colnames(tab) %in% keep]))
+  }
+  lev <- colnames(tab)[order(colnames(tab) == "Others", -colMeans(tab))]
+  data.frame(Site = factor(rep(rownames(tab), ncol(tab)), levels = rev(site_ord)),
+             taxon = factor(rep(colnames(tab), each = nrow(tab)), levels = lev),
+             rel = as.vector(tab))
+}
+core_gen <- taxon_of(CORE$otu, "genus")
+core_gen[is.na(core_gen) | core_gen == "norank"] <- "unclassified"
+core_phy <- taxon_of(CORE$otu, "phylum")
+core_phy[is.na(core_phy) | core_phy == "norank"] <- "unclassified"
+share_troph <- core_share(CORE$prim)
+share_gen   <- core_share(core_gen, top_n = 10)
+share_phy   <- core_share(core_phy, top_n = 7)
+write_res(rbind(cbind(level = "trophic", share_troph), cbind(level = "genus", share_gen),
+                cbind(level = "phylum", share_phy)), "fig2cde_core_composition")
+
+# Shares of all rarefied core reads (pooled over stations) and station means.
+read_share <- function(group, level) {
+  tab <- t(rowsum(t(CORE$rarC), group = group))
+  data.frame(level = level, taxon = colnames(tab),
+             pooled_read_share = colSums(tab) / sum(tab),
+             station_mean_share = colMeans(tab / rowSums(tab)))
+}
+shares <- rbind(read_share(CORE$prim, "trophic"), read_share(core_phy, "phylum"),
+                read_share(core_gen, "genus"))
+write_res(shares[order(shares$level, -shares$pooled_read_share), ], "fig2_core_read_shares")
+```
+
+```{r fig2ab_plot, fig.height=4.2, fig.width=9}
+pa <- ggplot(sel$curve, aes(rank, explanatory_value)) +
+  geom_line(color = "grey40", linewidth = 0.6) +
+  geom_vline(xintercept = sel$cutoff, linetype = 2, color = "#B2182B") +
+  annotate("text", x = sel$cutoff, y = min(sel$curve$explanatory_value), hjust = -0.08, vjust = 0,
+           label = sprintf("core cutoff, %d OTUs\nr = %.3f", sel$cutoff, sel$ev_at_cutoff),
+           size = 3, color = "#B2182B") +
+  labs(title = "a  Core selection", x = "OTU rank (occupancy, then mean relative abundance)",
+       y = "Correlation with whole-community\nBray-Curtis dissimilarity (r)") +
+  panel_theme
+
+pb <- ggplot(sel$abundocc, aes(occupancy, mean_relabund, color = is_core)) +
+  geom_point(alpha = 0.6, size = 1) +
+  scale_y_log10() +
+  scale_color_manual(values = c(`TRUE` = "#B2182B", `FALSE` = "grey70"),
+                     labels = c(`TRUE` = "Core", `FALSE` = "Non-core"), name = NULL) +
+  labs(title = "b  Abundance-occupancy", x = sprintf("Occupancy (fraction of %d stations)", N_STATIONS),
+       y = "Mean relative abundance (log)") +
+  panel_theme +
+  theme(legend.position = c(0.02, 0.98), legend.justification = c(0, 1),
+        legend.background = element_rect(fill = "white", color = NA))
+
+fig2ab <- pa | pb
+print(fig2ab)
+save_fig(fig2ab, "Fig2ab", width = 9, height = 4.2)
+```
+
+```{r fig2cde_plot, fig.height=6.5, fig.width=13}
+# Two PAH strips (colour keys use the observed range) and three composition panels.
+pah_strip <- function(var, title, site_labels = TRUE) {
+  d <- data.frame(Site = factor(EN$Site, levels = rev(site_ord)), x = title, v = EN[[var]])
+  ggplot(d, aes(x, Site, fill = v)) +
+    geom_tile() +
+    scale_fill_gradientn(colours = PAL_PAH, limits = range(d$v),
+                         breaks = scales::breaks_pretty(3), name = UNIT_LAB) +
+    labs(x = NULL, y = NULL) +
+    guides(fill = guide_colourbar(direction = "vertical", barheight = unit(5, "lines"),
+                                  barwidth = unit(0.6, "lines"), title.position = "top")) +
+    theme_minimal(base_size = 9) +
+    theme(panel.grid = element_blank(), legend.position = "bottom",
+          axis.text.y = if (site_labels) element_text() else element_blank())
+}
+comp_bar <- function(d, title, fill_vals = NULL, italic = FALSE) {
+  if (is.null(fill_vals)) {
+    taxa <- setdiff(levels(d$taxon), "Others")
+    fill_vals <- c(setNames(scales::hue_pal()(length(taxa)), taxa), Others = "grey80")
+  }
+  p <- ggplot(d, aes(rel, Site, fill = taxon)) +
+    geom_col(width = 0.9) +
+    scale_x_continuous(expand = expansion(mult = c(0, 0.01))) +
+    labs(title = title, x = "Relative abundance within core", y = NULL, fill = NULL) +
+    theme_bw(base_size = 9) +
+    theme(plot.title = element_text(face = "bold", color = TITLE_COL),
+          panel.grid = element_blank(), axis.text.y = element_blank(),
+          axis.ticks.y = element_blank(), legend.position = "bottom",
+          legend.text = element_text(face = if (italic) "italic" else "plain")) +
+    scale_fill_manual(values = fill_vals, breaks = levels(d$taxon)) +
+    guides(fill = guide_legend(ncol = 3))
+  p
+}
+fig2cde <- (pah_strip("sum_PAH", "Total PAHs") | pah_strip("HMW", "HMW PAHs", FALSE) |
+            comp_bar(share_troph, "c  Ecological function groups", TROPH_FILL) |
+            comp_bar(share_gen, "d  Dominant genera") |
+            comp_bar(share_phy, "e  Dominant phyla")) +
+  plot_layout(widths = c(0.25, 0.25, 2, 2, 2))
+print(fig2cde)
+save_fig(fig2cde, "Fig2cde", width = 13, height = 6.5)
+```
+
+Fig. 2 (a) core selection curve, (b) abundance-occupancy distribution; (c-e) within-core relative abundance of ecological function groups, the ten most abundant genera and the seven most abundant phyla, stations ordered by HMW PAHs, with total and HMW PAH concentrations shown as colour strips.
+
+# Fig. 3
+
+```{r fig3_compute}
+# Whole community, core, and the three ecological function groups within the core.
+SUBSETS <- c(list(all = GENUS_RARE, core = CORE$genus),
+             sapply(TROPHIC, function(g) agg_genus(CORE$rarC[, CORE$prim == g, drop = FALSE]),
+                    simplify = FALSE))
+PCOA <- lapply(SUBSETS, pcoa_bray)
+
+# envfit (one variable at a time) for every subset x factor; used by Fig. 3 and 4.
+EFFECT_FACTORS <- c("HMW", "sum_PAH", "lon", "lat", "Depth", "Sal", "Tem",
+                    "clay_pct", "silt_pct", "TOC_pct", "TON_pct")
+env_envfit <- do.call(rbind, lapply(names(PCOA), function(nm) {
+  po <- PCOA[[nm]]; env <- EN[match(po$sites, EN$Site), ]
+  do.call(rbind, lapply(EFFECT_FACTORS, function(f) {
+    set.seed(123)
+    ef <- envfit(po$points, env[f], permutations = 999)
+    data.frame(subset = nm, factor = f, r2 = unname(ef$vectors$r), p = unname(ef$vectors$pvals))
+  }))
+}))
+write_res(env_envfit, "fig3_fig4_envfit")
+
+# Depth classes: rank-based thirds; stations at the same depth share a class.
+depth_bins <- setNames(factor(c("low", "mid", "high")[cut(rank(EN$Depth, ties.method = "min"),
+                                                          breaks = 3, labels = FALSE)],
+                              levels = c("low", "mid", "high")), EN$Site)
+stopifnot(all(tapply(as.integer(depth_bins), EN$Depth, function(k) length(unique(k))) == 1))
+
+pcoa_scores <- do.call(rbind, lapply(names(PCOA), function(nm) {
+  po <- PCOA[[nm]]; env <- EN[match(po$sites, EN$Site), ]
+  data.frame(subset = nm, Site = po$sites, PCo1 = po$points[, 1], PCo2 = po$points[, 2],
+             HMW = env$HMW, Depth = env$Depth, depth_bin = unname(depth_bins[as.character(po$sites)]),
+             hmw_bin = bin3(env$HMW))
+}))
+pcoa_meta <- do.call(rbind, lapply(names(PCOA), function(nm) {
+  e <- env_envfit[env_envfit$subset == nm, ]
+  data.frame(subset = nm, n_sites = length(PCOA[[nm]]$sites), n_genera = PCOA[[nm]]$n_taxa,
+             PCo1_pct = PCOA[[nm]]$var[1], PCo2_pct = PCOA[[nm]]$var[2],
+             HMW_r2 = e$r2[e$factor == "HMW"], HMW_p = e$p[e$factor == "HMW"])
+}))
+write_res(pcoa_meta, "fig3_fig4_pcoa")
+
+# Depth classes labelled with their observed ranges.
+DEPTH_LAB <- sapply(levels(depth_bins), function(b) {
+  r <- range(EN$Depth[depth_bins == b])
+  sprintf("%s (%.1f\u2013%.1f m, n = %d)", c(low = "Shallow", mid = "Mid-depth", high = "Deep")[b],
+          r[1], r[2], sum(depth_bins == b))
+})
+
+orient <- function(d) {
+  if (cor(d$PCo1, d$HMW)   < 0) d$PCo1 <- -d$PCo1
+  if (cor(d$PCo2, d$Depth) < 0) d$PCo2 <- -d$PCo2
+  d
+}
+fmt_envfit <- function(m)
+  bquote("HMW PAH envfit" ~ italic(r)^2 == .(sprintf("%.2f", m$HMW_r2)) * "," ~
+         italic(p) == .(sprintf("%.3f", m$HMW_p)))
+```
+
+## Fig. 3a
+
+```{r fig3a_compute}
+# Partial Mantel (geographic distance controlled), genus-level Bray-Curtis, Spearman.
+ENV9 <- c(HMW = "HMW PAH", sum_PAH = "Total PAH", Depth = "Depth", Sal = "Salinity",
+          Tem = "Temperature", TOC_pct = "TOC", TON_pct = "TON", clay_pct = "Clay", silt_pct = "Silt")
+geo_km <- as.dist(distm(EN[, c("lon", "lat")], fun = distHaversine) / 1000)
+mantel_ac <- do.call(rbind, lapply(c("all", "core"), function(nm) {
+  D <- vegdist(SUBSETS[[nm]], "bray")
+  do.call(rbind, lapply(names(ENV9), function(f) {
+    set.seed(123)
+    mp <- mantel.partial(D, dist(EN[[f]]), geo_km, method = "spearman", permutations = 999)
+    data.frame(subset = nm, factor = f, r = mp$statistic, p = mp$signif)
+  }))
+}))
+stopifnot(all(rowSums(GENUS_RARE) > 0), all(rowSums(CORE$genus) > 0))   # D rows == EN rows
+write_res(mantel_ac, "fig3a_partial_mantel")
+```
+
+```{r fig3a_plot}
+suppressPackageStartupMessages(library(linkET))
+env9 <- setNames(EN[names(ENV9)], ENV9)
+# linkET takes the first two columns of the couple data as spec and env.
+cp <- data.frame(
+  spec = ifelse(mantel_ac$subset == "all", "Whole\ncommunity", "Core group"),
+  env  = unname(ENV9[mantel_ac$factor]),
+  rd = cut(abs(mantel_ac$r), c(-Inf, 0.25, 0.5, Inf), labels = c("< 0.25", "0.25 - 0.5", ">= 0.5")),
+  pd = cut(mantel_ac$p, c(-Inf, 0.01, 0.05, Inf), labels = c("< 0.01", "0.01 - 0.05", ">= 0.05")))
+stopifnot(setequal(cp$env, names(env9)))
+
+# Variable names sit on the empty diagonal; all nodes are shifted left of them.
+node_shift <- c(setNames(rep(-3.0, length(ENV9)), ENV9), "Whole\ncommunity" = -2.0, "Core group" = -2.0)
+fig3a <- qcorrplot(correlate(env9, method = "spearman"), type = "upper", diag = FALSE) +
+  geom_square() +
+  geom_diag_label(hjust = 1, nudge_x = 0.45, size = 2.3) +
+  geom_couple(aes(colour = pd, size = rd), data = cp, curvature = nice_curvature(),
+              label.size = 2.4, offset_x = as.list(node_shift)) +
+  expand_limits(x = -5.6) +
+  scale_fill_gradientn(colours = rev(RColorBrewer::brewer.pal(11, "RdBu")), limits = c(-1, 1),
+                       breaks = seq(-1, 1, 0.5), labels = scales::label_number(accuracy = 0.1),
+                       name = "Spearman correlation") +
+  scale_size_manual(values = c("< 0.25" = 0.35, "0.25 - 0.5" = 1.1, ">= 0.5" = 1.8), name = "Mantel r") +
+  scale_colour_manual(values = c("< 0.01" = "#1B7837", "0.01 - 0.05" = "#5AAE61", ">= 0.05" = "#A6D96A"),
+                      name = "Mantel p") +
+  guides(colour = guide_legend(order = 1, override.aes = list(size = 1)),
+         size   = guide_legend(order = 2, override.aes = list(colour = "grey35")),
+         fill   = guide_colourbar(order = 3, position = "right", barheight = unit(8, "lines"),
+                                  barwidth = unit(0.5, "lines"), title.position = "right",
+                                  title.theme = element_text(angle = 90, size = 7.5, hjust = 0.5))) +
+  labs(title = "A") +
+  theme(plot.title = element_text(face = "bold", color = TITLE_COL, size = 9),
+        axis.text.x = element_text(size = 7), axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(), legend.text = element_text(size = 7),
+        legend.title = element_text(size = 7.5), legend.position = "bottom",
+        legend.box = "vertical", legend.justification = "left", legend.box.just = "left",
+        legend.spacing.y = unit(0, "lines"), legend.margin = margin(0, 0, 0, 0),
+        legend.key = element_blank(), plot.margin = margin(4, 4, 4, 2))
+```
+
+## Fig. 3b-d and assembly
+
+```{r fig3_plot, fig.height=7.2, fig.width=7.48}
+fig3_theme <- panel_theme +
+  theme(plot.title = element_text(size = 9), plot.subtitle = element_text(size = 7.5, color = "grey25"),
+        axis.title = element_text(size = 8), axis.text = element_text(size = 7),
+        legend.title = element_text(size = 7.5), legend.text = element_text(size = 7),
+        plot.margin = margin(4, 4, 4, 4))
+draw_pcoa <- function(sub, title) {
+  d <- orient(pcoa_scores[pcoa_scores$subset == sub, ])
+  m <- pcoa_meta[pcoa_meta$subset == sub, ]
+  ggplot(d, aes(PCo1, PCo2)) +
+    geom_hline(yintercept = 0, color = "grey85", linewidth = 0.3) +
+    geom_vline(xintercept = 0, color = "grey85", linewidth = 0.3) +
+    geom_point(aes(fill = HMW, shape = depth_bin), color = "black", size = 2.4, stroke = 0.35) +
+    scale_fill_gradientn(colours = PAL_PAH, limits = range(EN$HMW), name = HMW_LAB) +
+    scale_shape_manual(values = SHAPE_VAL, labels = DEPTH_LAB, name = "Depth") +
+    labs(title = title, subtitle = fmt_envfit(m),
+         x = sprintf("PCoA1 (%.1f%%)", m$PCo1_pct), y = sprintf("PCoA2 (%.1f%%)", m$PCo2_pct)) +
+    guides(fill = guide_colourbar(order = 1, title.position = "top", barwidth = unit(8, "lines"),
+                                  barheight = unit(0.5, "lines")),
+           shape = guide_legend(order = 2, title.position = "top", ncol = 3,
+                                override.aes = list(fill = "grey55", size = 2.4))) +
+    fig3_theme + theme(legend.position = "bottom")
+}
+
+# Variables of panel A plus longitude and latitude, ordered by the core-group r2.
+FAC3 <- c(ENV9, lon = "Longitude", lat = "Latitude")
+ef <- env_envfit[env_envfit$subset %in% c("all", "core") & env_envfit$factor %in% names(FAC3), ]
+ef$group  <- factor(ifelse(ef$subset == "all", "Whole community", "Core group"),
+                    levels = c("Whole community", "Core group"))
+core_r2   <- with(ef[ef$subset == "core", ], setNames(r2, factor))
+ef$factor <- factor(ef$factor, levels = names(sort(core_r2)))
+ef$lab    <- sprintf("%.2f%s", ef$r2, ifelse(ef$p < 0.05, "*", ""))
+pd <- ggplot(ef, aes(r2, factor, fill = group)) +
+  geom_col(position = position_dodge(width = 0.76), width = 0.7, color = "black", linewidth = 0.3) +
+  geom_text(aes(label = lab), position = position_dodge(width = 0.76), hjust = -0.12, size = 2.2) +
+  scale_y_discrete(labels = FAC3) +
+  scale_fill_manual(values = c("Whole community" = "grey72", "Core group" = "#B2182B"), name = NULL,
+                    breaks = c("Core group", "Whole community")) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.14))) +
+  labs(title = "D  Environmental effect size", x = expression("envfit " * italic(r)^2), y = NULL) +
+  fig3_theme +
+  theme(panel.grid.major.y = element_blank(), legend.position = "inside",
+        legend.position.inside = c(0.98, 0.03), legend.justification = c(1, 0),
+        legend.key.size = unit(0.7, "lines"))
+
+pb <- draw_pcoa("all", "B  Whole community")
+pc <- draw_pcoa("core", "C  Core group")
+row1 <- wrap_elements(full = fig3a) + pb + plot_layout(widths = c(1.35, 1))
+row2 <- pc + (wrap_plots(pd) + plot_layout(guides = "keep")) + plot_layout(widths = c(1, 1))
+# The colour and shape keys of B and C are identical and are shown once below the panels.
+fig3 <- row1 / row2 + plot_layout(guides = "collect") +
+  plot_annotation(theme = theme(legend.position = "bottom", legend.box = "horizontal"))
+print(fig3)
+save_fig(fig3, "Fig3", width = 7.48, height = 7.2)
+```
+
+Fig. 3 (a) partial Mantel correlations (geographic distance controlled) between community composition and environmental variables, over the Spearman correlations among the variables; (b, c) genus-level Bray-Curtis PCoA of the whole community and the core group, with HMW PAH envfit statistics; (d) envfit r² of the whole and core ordinations. \* p \< 0.05.
+
+# Fig. 4
+
+```{r fig4_plot, fig.height=7.2, fig.width=7.48}
+NICE_G <- c(autotroph = "Autotrophs", heterotroph = "Heterotrophs", mixotroph = "Mixotrophs")
+TAGS   <- c(autotroph = "A", heterotroph = "B", mixotroph = "C")
+ACCENT <- c(autotroph = "#1261B5", heterotroph = "#6A2C91", mixotroph = "#FFA600")
+TERT_COL <- c(low = "#2166AC", mid = "#BEBEBE", high = "#B2182B")
+HMW_RANGE4 <- range(pcoa_scores$HMW[pcoa_scores$subset %in% TROPHIC])
+guild_names <- c(low = "Shallow", mid = "Mid-depth", high = "Deep")
+# Marginal boxplot follows PCo1 by default; switches to PCo2 only when HMW is a
+# significant fit AND PCo2 tracks it more strongly than PCo1 (currently: mixotrophs).
+marg_theme <- theme_bw(base_size = 9) +
+  theme(panel.grid = element_blank(),
+        plot.title = element_text(face = "bold", color = TITLE_COL, size = 11, hjust = 0),
+        plot.subtitle = element_text(color = "grey35", size = 8, hjust = 0))
+
+guild_panel <- function(g) {
+  d <- orient(pcoa_scores[pcoa_scores$subset == g, ])
+  m <- pcoa_meta[pcoa_meta$subset == g, ]
+  use_axis <- if (m$HMW_p < 0.05 && abs(cor(d$PCo2, d$HMW)) > abs(cor(d$PCo1, d$HMW)))
+    "PCo2" else "PCo1"
+
+  xr <- range(d$PCo1) + c(-1, 1) * diff(range(d$PCo1)) * 0.06
+  yr <- range(d$PCo2) + c(-1, 1) * diff(range(d$PCo2)) * 0.06
+
+  scat <- ggplot(d, aes(PCo1, PCo2)) +
+    geom_hline(yintercept = 0, color = "grey88", linewidth = 0.3) +
+    geom_vline(xintercept = 0, color = "grey88", linewidth = 0.3) +
+    geom_point(aes(fill = HMW, shape = depth_bin), color = "black", size = 3, stroke = 0.4) +
+    scale_fill_gradientn(colours = PAL_PAH, limits = HMW_RANGE4, name = HMW_LAB) +
+    scale_shape_manual(values = SHAPE_VAL, labels = guild_names, name = "Depth") +
+    scale_x_continuous(limits = xr, expand = expansion(mult = 0.02)) +
+    scale_y_continuous(limits = yr, expand = expansion(mult = 0.02)) +
+    labs(x = sprintf("PCoA1 (%.1f%%)", m$PCo1_pct), y = sprintf("PCoA2 (%.1f%%)", m$PCo2_pct)) +
+    guides(fill = guide_colourbar(order = 1, barwidth = unit(4, "lines"),
+                                  barheight = unit(0.5, "lines")),
+           shape = guide_legend(order = 2, override.aes = list(fill = "grey55", size = 3))) +
+    theme_bw(base_size = 11) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(linewidth = 0.25, color = "grey92"),
+          axis.text = element_text(size = 8), axis.title = element_text(size = 9))
+
+  if (use_axis == "PCo1") {
+    top <- ggplot(d, aes(PCo1, hmw_bin, fill = hmw_bin)) +
+      geom_boxplot(outlier.size = 0.5, linewidth = 0.3, width = 0.65, color = "grey30") +
+      scale_fill_manual(values = TERT_COL, guide = "none") +
+      scale_x_continuous(limits = xr, expand = expansion(mult = 0.02)) +
+      scale_y_discrete(labels = c(low = "Low", mid = "Mid", high = "High")) +
+      labs(title = sprintf("%s  %s", TAGS[g], NICE_G[g]), subtitle = fmt_envfit(m), y = "HMW") +
+      marg_theme +
+      theme(axis.text.x = element_blank(), axis.title.x = element_blank(),
+            axis.ticks.x = element_blank(),
+            axis.title.y = element_text(size = 8, color = "grey30"),
+            axis.text.y = element_text(size = 7.5),
+            plot.margin = margin(2, 6, 0, 4))
+    guild_panel_out <- top / (scat + theme(plot.margin = margin(0, 6, 2, 4))) +
+      plot_layout(heights = c(1, 4.2))
+  } else {
+    side <- ggplot(d, aes(hmw_bin, PCo2, fill = hmw_bin)) +
+      geom_boxplot(outlier.size = 0.3, linewidth = 0.25, width = 0.65, color = "grey30") +
+      scale_fill_manual(values = TERT_COL, guide = "none") +
+      scale_y_continuous(limits = yr, expand = expansion(mult = 0.02)) +
+      scale_x_discrete(labels = c(low = "Low", mid = "Mid", high = "High")) +
+      labs(x = "HMW") +
+      marg_theme +
+      theme(axis.text.y = element_blank(), axis.title.y = element_blank(),
+            axis.ticks.y = element_blank(),
+            axis.text.x = element_text(size = 6, angle = 90, hjust = 1, vjust = 0.5),
+            axis.title.x = element_text(size = 7, color = "grey30"),
+            plot.margin = margin(2, 2, 2, 0))
+    guild_panel_out <- (scat + labs(title = sprintf("%s  %s", TAGS[g], NICE_G[g]), subtitle = fmt_envfit(m)) +
+      theme(plot.title = element_text(face = "bold", color = TITLE_COL, size = 11, hjust = 0),
+            plot.subtitle = element_text(color = "grey35", size = 8, hjust = 0),
+            plot.margin = margin(7, 2, 2, 4))) + side + plot_layout(widths = c(7, 1))
+  }
+  guild_panel_out
+}
+
+FAC4 <- c(HMW = "HMW PAH", sum_PAH = "Total PAH", Tem = "Temperature",
+          Sal = "Salinity", Depth = "Depth", lon = "Longitude")
+dD <- env_envfit[env_envfit$subset %in% TROPHIC & env_envfit$factor %in% names(FAC4), ]
+dD$flab  <- factor(FAC4[dD$factor], levels = rev(FAC4))
+dD$guild <- factor(NICE_G[dD$subset], levels = NICE_G[c("mixotroph", "autotroph", "heterotroph")])
+pD <- ggplot(dD, aes(r2, flab, fill = guild)) +
+  geom_col(position = position_dodge(width = 0.72, reverse = TRUE), width = 0.66,
+           color = "grey25", linewidth = 0.2) +
+  geom_text(aes(label = ifelse(p < 0.05, "*", "")),
+            position = position_dodge(width = 0.72, reverse = TRUE), hjust = -0.3, size = 4, color = "grey20") +
+  scale_fill_manual(values = setNames(ACCENT, NICE_G), name = NULL,
+                    guide = guide_legend(position = "inside")) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(title = "D  Environmental effect size by group",
+       x = expression("Ordination effect size (envfit " * italic(r)^2 * ")"), y = NULL) +
+  theme_bw(base_size = 11) +
+  theme(plot.title = element_text(face = "bold", color = TITLE_COL, size = 11, hjust = 0),
+        panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+        panel.grid.major.x = element_line(linewidth = 0.25, color = "grey92"),
+        axis.text = element_text(size = 8.5), axis.title.x = element_text(size = 9),
+        # legend drawn just above the panel, level with the subtitle of panel C
+        legend.position.inside = c(0.5, 1.01), legend.justification.inside = c(0.5, 0),
+        legend.direction = "horizontal", legend.text = element_text(size = 7),
+        legend.key.size = unit(0.75, "lines"), legend.margin = margin(0, 0, 0, 0),
+        plot.margin = margin(7, 8, 2, 4))
+pD <- wrap_plots(pD) + plot_layout(guides = "keep")
+
+fig4 <- (guild_panel("autotroph") | guild_panel("heterotroph")) /
+        (guild_panel("mixotroph") | pD) +
+  plot_layout(guides = "collect") &
+  theme(legend.position = "bottom", legend.box = "horizontal",
+        legend.title = element_text(size = 7.5), legend.text = element_text(size = 7),
+        legend.key.size = unit(0.75, "lines"))
+print(fig4)
+save_fig(fig4, "Fig4", width = 7.48, height = 7.2)
+```
+
+Fig. 4 (A-C) genus-level Bray-Curtis PCoA of autotrophs, heterotrophs and mixotrophs within the core community, assigned at the genus level; points coloured by HMW PAH concentration and shaped by water depth, with marginal boxplots summarizing PCoA scores along the HMW PAH gradient (PCoA1 for autotrophs and heterotrophs, PCoA2 for mixotrophs). HMW PAH envfit statistics are shown in each panel. (D) Environmental effect sizes (envfit r²) of PAHs and other environmental variables in the three ecological function group ordinations; asterisks indicate p \< 0.05.
+
+
+# Fig. 5
+
+```{r fig5_compute}
+# Genus-level relative abundance within the core and each genus's trophic label.
+grel  <- CORE$genus / rowSums(CORE$genus)
+gkey  <- taxon_of(CORE$otu, "genus")
+gkey[is.na(gkey) | gkey == "norank"] <- "g__unclassified"    # same key as agg_genus()
+glab  <- tapply(CORE$prim, gkey, unique)
+stopifnot(all(lengths(glab) == 1))                 # one trophic label per genus
+gtype <- unlist(glab)[colnames(grel)]
+
+gen_hmw <- do.call(rbind, lapply(colnames(grel), function(g) {
+  y <- grel[, g]
+  if (var(y) == 0) return(data.frame(genus = g, rho = NA, p = NA))
+  ct <- suppressWarnings(cor.test(y, EN$HMW, method = "spearman"))
+  data.frame(genus = g, rho = unname(ct$estimate), p = ct$p.value)
+}))
+gen_hmw$trophic <- unname(gtype[gen_hmw$genus])
+gen_hmw$p.adj   <- p.adjust(gen_hmw$p, "BH")
+write_res(gen_hmw, "fig5_genus_hmw")
+write_res(CORE$ds, "fig5_group_dose_response")
+
+# Forest plot: genera with nominal p < 0.05; Fisher-z 95% CI.
+forest <- gen_hmw[!is.na(gen_hmw$p) & gen_hmw$p < 0.05, ]
+se <- 1 / sqrt(N_STATIONS - 3)
+forest$ci_low  <- tanh(atanh(forest$rho) - 1.96 * se)
+forest$ci_high <- tanh(atanh(forest$rho) + 1.96 * se)
+```
+
+```{r fig5_plot, fig.height=6.4, fig.width=7.48}
+POINT_COL <- c(mixotroph = ACCENT[["mixotroph"]], Scrippsiella = "#41B6C4", Alexandrium = "#E0B0C8")
+TROPH_COL <- ACCENT   # same trophic colours as Figs. 2, 4 and 7
+fmtp <- function(v) ifelse(v < 0.001, "<0.001", sprintf("%.3f", v))
+base_theme <- theme_bw(base_size = 11) +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major = element_line(linewidth = 0.25, color = "grey92"),
+        plot.title = element_text(size = 10.5, hjust = 0),
+        axis.text = element_text(size = 8), axis.title = element_text(size = 9),
+        plot.margin = margin(4, 8, 2, 4))
+
+draw_dose <- function(y, tag, title, ylab, col, txt, italic = FALSE) {
+  ttl <- if (italic) bquote(bold(.(tag)) ~ italic(.(title))) else bquote(bold(.(tag)) ~ .(title))
+  ggplot(data.frame(HMW = EN$HMW, y = 100 * y), aes(HMW, y)) +
+    geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = col, linewidth = 1) +
+    geom_point(size = 2.6, shape = 21, fill = col, color = "white", stroke = 0.5) +
+    annotate("text", x = I(0.02), y = I(0.98), hjust = 0, vjust = 1, size = 2.7,
+             color = "grey15", lineheight = 0.95, label = txt) +
+    labs(title = ttl, x = HMW_LAB, y = ylab) +
+    base_theme
+}
+a  <- CORE$ds[CORE$ds$group == "mixotroph" & CORE$ds$pah == "HMW", ]
+pA <- draw_dose(CORE$comp[, "mixotroph"], "A", "Total mixotrophs", "Mixotroph rel. abundance (%)",
+                POINT_COL["mixotroph"], sprintf("rho = %+.2f\nBH p %s", a$rho, fmtp(a$p.adj)))
+genus_dose <- function(g, tag) {
+  s <- gen_hmw[gen_hmw$genus == g, ]
+  draw_dose(grel[, g], tag, g, "Rel. abundance within core (%)", POINT_COL[g],
+            sprintf("rho = %+.2f\nunadjusted p %s; BH p %s", s$rho, fmtp(s$p), fmtp(s$p.adj)), italic = TRUE)
+}
+pB <- genus_dose("Scrippsiella", "B")
+pC <- genus_dose("Alexandrium", "C")
+
+fo <- forest[order(forest$rho), ]
+fo$y <- seq_len(nrow(fo))
+fo$trophic <- factor(fo$trophic, levels = TROPHIC)
+# Right-aligned columns of statistics; x gives the right edge of each column.
+stat_col <- data.frame(x = rep(c(1.09, 1.33, 1.53), each = nrow(fo) + 1),
+                       y = rep(c(fo$y, nrow(fo) + 0.75), 3),
+                       lab = c(sprintf("%+.2f", fo$rho), "rho", fmtp(fo$p), "p", sprintf("%.2f", fo$p.adj), "BH"),
+                       head = rep(c(rep("plain", nrow(fo)), "bold"), 3))
+pD <- ggplot(fo, aes(rho, y, color = trophic)) +
+  geom_vline(xintercept = 0, color = "grey45", linetype = "22", linewidth = 0.5) +
+  geom_segment(aes(x = ci_low, xend = ci_high, y = y, yend = y), linewidth = 0.9, lineend = "round") +
+  geom_point(size = 2.2) +
+  geom_text(data = stat_col, aes(x, y, label = lab, fontface = head), inherit.aes = FALSE,
+            hjust = 1, size = 2.2, color = "grey20") +
+  scale_color_manual(values = TROPH_COL, labels = tools::toTitleCase, name = NULL, drop = FALSE) +
+  scale_y_continuous(breaks = fo$y, labels = fo$genus,
+                     limits = c(0.3, nrow(fo) + 1.1), expand = expansion(mult = 0.01)) +
+  scale_x_continuous(breaks = c(-0.5, 0, 0.5), limits = c(-0.82, 1.55)) +
+  labs(title = bquote(bold("D") ~ "HMW-associated genera"),
+       x = "Spearman rho (genus rel. abundance ~ HMW PAHs)", y = NULL) +
+  base_theme +
+  theme(axis.text.y = element_text(face = "italic", size = 7.2),
+        panel.grid.major.y = element_blank(),
+        legend.position = c(0.02, 0.9), legend.justification = c(0, 1),
+        legend.background = element_rect(fill = "white", color = NA),
+        legend.text = element_text(size = 7.5), legend.key.size = unit(0.8, "lines"))
+
+fig5 <- (pA | pB) / (pC | pD)
+print(fig5)
+save_fig(fig5, "Fig5", width = 7.48, height = 6.4)
+```
+
+Fig. 5 (A) within-core relative abundance of mixotrophs along HMW PAHs (Spearman rho, BH-adjusted across the six group-level tests); (B, C) *Scrippsiella* and *Alexandrium*; (D) core genera with nominal p \< 0.05 against HMW PAHs, Spearman rho with Fisher-z 95% confidence intervals and BH-adjusted p across all core genera.

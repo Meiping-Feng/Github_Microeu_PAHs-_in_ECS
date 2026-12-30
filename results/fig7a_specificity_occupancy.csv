@@ -1,0 +1,5 @@
+"subset","n_otu","n_core_otu","spec_lower","spec_higher","pah_cut","gap_low","gap_high","n_lower","n_higher"
+"all",5190,241,4,24,72.56,63.8,81.32,9,20
+"autotroph",64,64,0,7,72.56,63.8,81.32,9,20
+"heterotroph",139,139,4,11,72.56,63.8,81.32,9,20
+"mixotroph",38,38,0,6,72.56,63.8,81.32,9,20

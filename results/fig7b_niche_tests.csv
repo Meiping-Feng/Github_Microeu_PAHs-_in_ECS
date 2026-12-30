@@ -1,0 +1,5 @@
+"test","group1","group2","statistic","p"
+"Kruskal-Wallis",NA,NA,9.32476308330456,0.009443944451562
+"Wilcoxon (BH)","autotroph","heterotroph",NA,0.00919850734037012
+"Wilcoxon (BH)","autotroph","mixotroph",NA,0.499783323925922
+"Wilcoxon (BH)","heterotroph","mixotroph",NA,0.187389096306353

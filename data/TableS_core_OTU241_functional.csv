@@ -1,0 +1,242 @@
+﻿OTU ID,phylum_ori,phylum,class,order,family,genus,occupancy,mean_relabund,site_reads,primary_trophic_mode,secondary_trophic_mode,parasite,mixoplankton_type,confidence,assignment_level,source_db,reference_note
+OTU6,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Thalassiosirales,Thalassiosiraceae,Thalassiosira,1,0.05038,71505,autotroph,,no,NA,High,genus,Schneider2020,
+OTU5,norank,Dinoflagellata,Dinophyceae,Peridiniales,Peridiniaceae,Scrippsiella,1,0.04893,74748,mixotroph,,no,CM,Medium,genus,Schneider2020,
+OTU8,Ciliophora,Ciliophora,Spirotrichea,norank,Cyrtostrombidiidae,Cyrtostrombidium,1,0.03344,50081,mixotroph,,no,GNCM,High,genus,Schneider2020,
+OTU17,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Chaetocerotales,Chaetocerotaceae,Chaetoceros,1,0.01879,27171,autotroph,,no,NA,High,genus,Schneider2020,
+OTU30,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Thalassiosirales,Thalassiosiraceae,Conticribra,1,0.01123,16293,autotroph,,no,NA,High,genus,Schneider2020,
+OTU49,norank,Dinoflagellata,Dinophyceae,Gymnodiniales,Gymnodiniaceae,Gyrodinium,1,0.00966,10952,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU33,norank,Dinoflagellata,Dinophyceae,Peridiniales,Peridiniaceae,Scrippsiella,1,0.00915,14803,mixotroph,,no,CM,Medium,genus,Schneider2020,
+OTU62,Bacillariophyta,Bacillariophyta,Mediophyceae,Cymatosirales,Cymatosiraceae,Minutocellus,1,0.00678,8643,autotroph,,no,NA,High,genus,Schneider2020,
+OTU58,norank,Dinoflagellata,Dinophyceae,Suessiales,Biecheleriaceae,Biecheleria,1,0.00642,9272,autotroph,,no,CM,Medium,genus,Schneider2020,
+OTU56,Foraminifera,Foraminifera,norank,Rotaliida,Globorotaliidae,Dentigloborotalia,1,0.00626,9619,heterotroph,,no,NA,Low,family,Schneider2020,
+OTU61,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Thalassiosirales,Skeletonemataceae,Skeletonema,1,0.00598,8775,autotroph,,no,NA,High,genus,Schneider2020,
+OTU95,Bacillariophyta,Bacillariophyta,Bacillariophyceae,Bacillariales,Bacillariaceae,Psammodictyon,1,0.00508,5716,autotroph,,no,NA,Medium,family,Schneider2020,
+OTU66,norank,Dinoflagellata,Dinophyceae,Peridiniales,Heterocapsaceae,Heterocapsa,1,0.00502,8231,mixotroph,,no,CM,Medium,genus,Schneider2020,
+OTU89,norank,Dinoflagellata,Dinophyceae,Peridiniales,Protoperidiniaceae,Islandinium,1,0.00469,6519,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU85,norank,Dinoflagellata,Dinophyceae,Peridiniales,Protoperidiniaceae,Islandinium,1,0.00435,6725,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU101,Bacillariophyta,Bacillariophyta,Mediophyceae,Cymatosirales,Cymatosiraceae,Minutocellus,1,0.00404,5187,autotroph,,no,NA,High,genus,Schneider2020,
+OTU91,Cercozoa,Cercozoa,Imbricatea,Euglyphida,Paulinellidae,Paulinella,1,0.00404,6349,autotroph,,no,NA,High,genus,Schneider2020,
+OTU94,Ciliophora,Ciliophora,Litostomatea,Haptorida,Paraspathidiidae,Paraspathidium,1,0.0037,6096,heterotroph,,no,NA,Low,class,Schneider2020,
+OTU106,norank,Apusomonadida,norank,Apusomonadida,Apusomonadidae,Amastigomonas,1,0.00325,4822,heterotroph,,no,NA,Low,genus,curated,apusomonad; bacterivorous
+OTU116,norank,Dinoflagellata,Dinophyceae,Syndiniales,Amoebophryaceae,Amoebophrya,1,0.00288,4245,heterotroph,,yes,NA,High,genus,Schneider2020,parasite; pooled into heterotroph
+OTU152,norank,Bigyra,Bigyra,Thraustochytrida,Thraustochytriaceae,Aplanochytrium,1,0.00255,3294,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU147,Chlorophyta,Chlorophyta,Pedinophyceae,Marsupiomonadales,Marsupiomonadaceae,Protoeuglena,1,0.00243,3429,autotroph,,no,NA,Medium,genus,curated,Protoeuglena noctilucae; photosynthetic euglenid
+OTU184,norank,Radiolaria,Polycystinea,Spumellaria,Litheliidae,Larcopyle,1,0.00236,2796,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU176,Foraminifera,Foraminifera,norank,Rotaliida,norank,Virgulinella,1,0.00181,2874,mixotroph,,no,NA,Medium,genus,curated,kleptoplastic foram
+OTU222,norank,Cryptophyta,Cryptophyceae,Pyrenomonadales,Geminigeraceae,Geminigera,1,0.00166,2303,mixotroph,,no,CM,High,genus,Schneider2020,
+OTU256,norank,Dinoflagellata,Dinophyceae,Peridiniales,Peridiniopsidaceae,Palatinus,1,0.00163,1966,heterotroph,,no,NA,Low,class,Schneider2020,
+OTU238,norank,Centrohelida,Centroplasthelida,Pterocystida,Heterophryidae,Heterophrys,1,0.00155,2154,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU283,norank,Apusomonadida,norank,Apusomonadida,Apusomonadidae,Amastigomonas,1,0.00119,1798,heterotroph,,no,NA,Low,genus,curated,apusomonad; bacterivorous
+OTU326,Discosea,Discosea,norank,Stygamoebida,norank,Stygamoeba,1,0.00118,1557,heterotroph,,no,NA,Low,genus,curated,naked amoeba; heterotrophic
+OTU44,Ciliophora,Ciliophora,Spirotrichea,norank,Strombidiidae,Strombidium,0.966,0.00857,11954,mixotroph,,no,GNCM,High,genus,Schneider2020,
+OTU43,norank,Cryptophyta,Cryptophyceae,Pyrenomonadales,Geminigeraceae,Geminigera,0.966,0.00737,12074,mixotroph,,no,CM,High,genus,Schneider2020,
+OTU52,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Thalassiosirales,Thalassiosiraceae,Thalassiosira,0.966,0.00704,10432,autotroph,,no,NA,High,genus,Schneider2020,
+OTU68,norank,Dinoflagellata,Dinophyceae,Gonyaulacales,Pyrocystaceae,Alexandrium,0.966,0.00465,7994,mixotroph,,no,CM,Medium,genus,Schneider2020,
+OTU80,Cercozoa,Cercozoa,Imbricatea,Euglyphida,Cyphoderiidae,Corythionella,0.966,0.00424,6962,autotroph,,no,NA,Low,class,Schneider2020,
+OTU86,norank,Centrohelida,Centroplasthelida,Pterocystida,Pterocystidae,Chlamydaster,0.966,0.00395,6645,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU97,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Thalassiosirales,Skeletonemataceae,Skeletonema,0.966,0.00363,5577,autotroph,,no,NA,High,genus,Schneider2020,
+OTU102,norank,Apusomonadida,norank,Apusomonadida,Apusomonadidae,Amastigomonas,0.966,0.00309,4999,heterotroph,,no,NA,Low,genus,curated,apusomonad; bacterivorous
+OTU113,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Thalassiosirales,Skeletonemataceae,Skeletonema,0.966,0.00276,4560,autotroph,,no,NA,High,genus,Schneider2020,
+OTU127,Bacillariophyta,Bacillariophyta,Fragilariophyceae,Rhaponeidales,Rhaphoneidaceae,Rhaphoneis,0.966,0.00256,3965,autotroph,,no,NA,High,genus,Schneider2020,
+OTU141,norank,Dinoflagellata,Dinophyceae,Syndiniales,Amoebophryaceae,Amoebophrya,0.966,0.00234,3598,heterotroph,,yes,NA,High,genus,Schneider2020,parasite; pooled into heterotroph
+OTU221,norank,Dinoflagellata,Dinophyceae,Syndiniales,Amoebophryaceae,Amoebophrya,0.966,0.00219,2336,heterotroph,,yes,NA,High,genus,Schneider2020,parasite; pooled into heterotroph
+OTU175,Discosea,Discosea,norank,Himatismenida,norank,Parvamoeba,0.966,0.00187,2886,heterotroph,,no,NA,Low,genus,curated,naked amoeba; heterotrophic
+OTU163,norank,Dinoflagellata,Dinophyceae,Thoracosphaerales,Thoracosphaeraceae,Stoeckeria,0.966,0.00182,3119,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU167,Endomyxa,Endomyxa,norank,Gromiida,Pseudodifflugiidae,Ovulinata,0.966,0.0018,3073,heterotroph,,no,NA,Low,genus,curated,Pseudodifflugiidae; testate amoeba (Cercozoa)
+OTU303,norank,Dinoflagellata,Dinophyceae,Peridiniales,Ensiculiferaceae,Ensiculifera,0.966,0.0017,1688,heterotroph,,no,NA,Low,class,Schneider2020,
+OTU227,Bacillariophyta,Bacillariophyta,Bacillariophyceae,Bacillariales,Bacillariaceae,Nitzschia,0.966,0.00162,2224,autotroph,,no,NA,High,genus,Schneider2020,
+OTU284,Discosea,Discosea,norank,Himatismenida,norank,Parvamoeba,0.966,0.00135,1793,heterotroph,,no,NA,Low,genus,curated,naked amoeba; heterotrophic
+OTU226,norank,Dinoflagellata,Dinophyceae,Thoracosphaerales,Thoracosphaeraceae,Stoeckeria,0.966,0.00134,2244,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU279,Chlorophyta,Chlorophyta,Chlorodendrophyceae,Chlorodendrales,Chlorodendraceae,Tetraselmis,0.966,0.0013,1818,autotroph,,no,NA,High,genus,Schneider2020,
+OTU306,norank,Apusomonadida,norank,Apusomonadida,Apusomonadidae,Amastigomonas,0.966,0.00118,1654,heterotroph,,no,NA,Low,genus,curated,apusomonad; bacterivorous
+OTU313,Foraminifera,Foraminifera,norank,norank,norank,Limnogromia,0.966,0.00112,1610,heterotroph,,no,NA,Low,genus,curated,gromiid/foraminiferan-like; heterotrophic
+OTU374,Euglenozoa,Euglenozoa,Kinetoplastea,Parabodonida,norank,Procryptobia,0.966,0.00098,1335,heterotroph,,no,NA,Low,genus,curated,Kinetoplastea; predatory
+OTU361,norank,Dinoflagellata,Dinophyceae,Peridiniales,Ostreopsidaceae,Coolia,0.966,0.00094,1372,autotroph,,no,NA,High,genus,Schneider2020,
+OTU396,Discosea,Discosea,norank,Longamoebia,norank,Coronamoeba,0.966,0.00088,1271,heterotroph,,no,NA,Low,genus,curated,amoeba; heterotrophic
+OTU591,Foraminifera,Foraminifera,norank,Rotaliida,Globigerinidae,Globigerinita,0.966,0.00052,792,mixotroph,,no,eSNCM,High,genus,Schneider2020,
+OTU735,Chlorophyta,Chlorophyta,Chlorodendrophyceae,Chlorodendrales,Chlorodendraceae,Tetraselmis,0.966,0.00045,618,autotroph,,no,NA,High,genus,Schneider2020,
+OTU60,norank,Colponemida,norank,Colponemida,norank,Palustrimonas,0.931,0.00708,9007,heterotroph,,no,NA,Unknown,genus,curated,"Palustrimonas yorkeae; anaerobic, trophic mode uncertain, assigned heterotroph"
+OTU84,norank,Dinoflagellata,Dinophyceae,Gymnodiniales,Gymnodiniaceae,Pseudocochlodinium,0.931,0.00449,6771,heterotroph,,no,NA,Low,family,Schneider2020,
+OTU134,Bacillariophyta,Bacillariophyta,Mediophyceae,Hemiaulales,Hemiaulaceae,Eucampia,0.931,0.00274,3780,autotroph,,no,NA,High,genus,Schneider2020,
+OTU108,norank,Dinoflagellata,Dinophyceae,Gonyaulacales,Pyrocystaceae,Alexandrium,0.931,0.00267,4735,mixotroph,,no,CM,Medium,genus,Schneider2020,
+OTU118,Ciliophora,Ciliophora,Oligohymenophorea,Peniculida,Frontoniidae,Frontonia,0.931,0.00253,4205,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU162,Discosea,Discosea,norank,Longamoebia,Balamuthiidae,Balamuthia,0.931,0.00193,3129,heterotroph,,no,NA,Low,genus,curated,free-living amoeba (opportunistic pathogen)
+OTU206,norank,Dinoflagellata,Dinophyceae,Gymnodiniales,Gymnodiniaceae,Lepidodinium,0.931,0.00187,2502,autotroph,,no,NA,High,genus,Schneider2020,
+OTU246,norank,Apusomonadida,norank,Apusomonadida,Apusomonadidae,Amastigomonas,0.931,0.00143,2051,heterotroph,,no,NA,Low,genus,curated,apusomonad; bacterivorous
+OTU225,norank,Centrohelida,Centroplasthelida,Pterocystida,Pterocystidae,Chlamydaster,0.931,0.00131,2245,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU275,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Thalassiosirales,Thalassiosiraceae,Thalassiosira,0.931,0.00127,1820,autotroph,,no,NA,High,genus,Schneider2020,
+OTU350,Bacillariophyta,Bacillariophyta,Bacillariophyceae,Bacillariales,Bacillariaceae,Nitzschia,0.931,0.00109,1431,autotroph,,no,NA,High,genus,Schneider2020,
+OTU366,Euglenozoa,Euglenozoa,norank,Diplonemea,Diplonemidae,Diplonema,0.931,0.00107,1371,heterotroph,,no,NA,Low,genus,curated,Diplonemea; heterotrophic (Euglenozoa)
+OTU293,norank,Dinoflagellata,Dinophyceae,Peridiniales,Peridiniaceae,Pernambugia,0.931,0.00106,1740,autotroph,,no,NA,Low,family,Schneider2020,
+OTU329,norank,Cryptophyta,Cryptophyceae,Pyrenomonadales,Chroomonadaceae,Chroomonas,0.931,0.001,1540,autotroph,,no,NA,High,genus,Schneider2020,
+OTU331,norank,Cryptophyta,Cryptophyceae,Kathablepharidacea,Katablepharidaceae,Katablepharis,0.931,0.00099,1534,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU341,Endomyxa,Endomyxa,Phytomyxea,Phagomyxida,norank,Phagomyxa,0.931,0.00097,1462,heterotroph,,yes,NA,Medium,genus,curated,Phytomyxea; parasite of brown algae; pooled into heterotroph
+OTU431,norank,Bigyra,Bigyra,Thraustochytrida,Thraustochytriaceae,Thraustochytrium,0.931,0.00087,1192,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU380,Cercozoa,Cercozoa,Imbricatea,Thaumatomonadida,norank,Thaumatospina,0.931,0.00085,1323,autotroph,,no,NA,Low,class,Schneider2020,
+OTU433,norank,Dinoflagellata,Dinophyceae,Prorocentrales,Prorocentraceae,Prorocentrum,0.931,0.00076,1177,mixotroph,,no,CM,Medium,genus,Schneider2020,
+OTU432,norank,Raphidophyta,Raphidophyceae,norank,norank,Psammamonas,0.931,0.00069,1178,mixotroph,,no,NA,Low,class,Schneider2020,
+OTU497,norank,Cryptophyta,Cryptophyceae,Cyathomonadacea,Goniomonadaceae,Goniomonas,0.931,0.00066,973,heterotroph,,no,NA,High,genus,Cenci2018,Corrected from Schneider2020 class-level default (Cryptophyceae->autotroph); Goniomonas confirmed non-photosynthetic/heterotroph by genome (Cenci et al. 2018 doi:10.1186/s12915-018-0593-5)
+OTU496,norank,Colponemida,norank,Colponemida,Colponemidia,Colponema,0.931,0.00053,974,heterotroph,,no,NA,Medium,genus,curated,predatory flagellate
+OTU905,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Thalassiosirales,Thalassiosiraceae,Minidiscus,0.931,0.00028,456,autotroph,,no,NA,High,genus,Schneider2020,
+OTU1516,norank,Dinoflagellata,Dinophyceae,Peridiniales,Ensiculiferaceae,Ensiculifera,0.931,0.00026,241,heterotroph,,no,NA,Low,class,Schneider2020,
+OTU21,norank,Cryptophyta,Cryptophyceae,Kathablepharidacea,Katablepharidaceae,Katablepharis,0.897,0.01465,23481,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU50,Ciliophora,Ciliophora,Spirotrichea,Choreotrichida,Strombidinopsidae,Strombidinopsis,0.897,0.00575,10947,heterotroph,,no,NA,Medium,family,Schneider2020,
+OTU76,norank,Dinoflagellata,Dinophyceae,Gonyaulacales,Gonyaulacaceae,Spiniferites,0.897,0.00408,7078,mixotroph,,no,NA,Low,family,Schneider2020,
+OTU107,Bacillariophyta,Bacillariophyta,Bacillariophyceae,Bacillariales,Bacillariaceae,Pseudo-nitzschia,0.897,0.00347,4783,autotroph,,no,NA,High,genus,Schneider2020,
+OTU103,norank,Dinoflagellata,Dinophyceae,Syndiniales,Amoebophryaceae,Amoebophrya,0.897,0.00272,4977,heterotroph,,yes,NA,High,genus,Schneider2020,parasite; pooled into heterotroph
+OTU112,norank,Dinoflagellata,Dinophyceae,Gymnodiniales,Warnowiaceae,Warnowia,0.897,0.00256,4685,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU114,norank,Cryptophyta,Cryptophyceae,Cryptomonadales,Hemiselmidaceae,Hemiselmis,0.897,0.00213,4460,autotroph,,no,NA,High,genus,Schneider2020,
+OTU223,Evosea,Evosea,Variosea,norank,norank,Phalansterium,0.897,0.00213,2282,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU230,norank,Jakobida,norank,Jakobida,Stygiellidae,Velundella,0.897,0.00185,2195,heterotroph,,no,NA,Low,genus,curated,Stygiellidae; anaerobic heterotrophic jakobid
+OTU292,Bacillariophyta,Bacillariophyta,Bacillariophyceae,Naviculales,Plagiotropidaceae,Plagiolemma,0.897,0.00142,1748,autotroph,,no,NA,Medium,family,Schneider2020,
+OTU282,Euglenozoa,Euglenozoa,norank,Diplonemea,Diplonemidae,Diplonema,0.897,0.00128,1803,heterotroph,,no,NA,Low,genus,curated,Diplonemea; heterotrophic (Euglenozoa)
+OTU296,Euglenozoa,Euglenozoa,norank,Diplonemea,Diplonemidae,Diplonema,0.897,0.00124,1712,heterotroph,,no,NA,Low,genus,curated,Diplonemea; heterotrophic (Euglenozoa)
+OTU252,Bacillariophyta,Bacillariophyta,Bacillariophyceae,Naviculales,Naviculaceae,Navicula,0.897,0.00124,1998,autotroph,,no,NA,High,genus,Schneider2020,
+OTU270,norank,Cryptophyta,Cryptophyceae,Pyrenomonadales,Chroomonadaceae,Chroomonas,0.897,0.00119,1878,autotroph,,no,NA,High,genus,Schneider2020,
+OTU243,Cercozoa,Cercozoa,Imbricatea,Thaumatomonadida,Thaumatomastigidae,Protaspis,0.897,0.00119,2077,autotroph,,no,NA,Low,class,Schneider2020,
+OTU254,norank,Dinoflagellata,Dinophyceae,Gymnodiniales,Gymnodiniaceae,Gymnodinium,0.897,0.00118,1975,autotroph,,no,CM,Medium,genus,Schneider2020,
+OTU315,norank,Dinoflagellata,Dinophyceae,Syndiniales,Amoebophryaceae,Amoebophrya,0.897,0.00118,1604,heterotroph,,yes,NA,High,genus,Schneider2020,parasite; pooled into heterotroph
+OTU365,Cercozoa,Cercozoa,norank,Cercomonadida,Cercomonadidae,Cavernomonas,0.897,0.00107,1373,heterotroph,,no,NA,Low,genus,curated,Cercomonadidae; heterotrophic
+OTU426,Euglenozoa,Euglenozoa,Kinetoplastea,Neobodonida,Rhynchomonadidae,Rhynchomonas,0.897,0.00099,1200,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU427,norank,Breviatea,Breviatea,norank,norank,Subulatomonas,0.897,0.00095,1199,heterotroph,,no,NA,Low,genus,curated,Breviatea; heterotrophic
+OTU455,Tubulinea,Tubulinea,Elardia,Leptomyxida,Flabellulidae,Paraflabellula,0.897,0.00094,1100,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU471,Discosea,Discosea,norank,Stygamoebida,norank,Stygamoeba,0.897,0.00079,1036,heterotroph,,no,NA,Low,genus,curated,naked amoeba; heterotrophic
+OTU391,Chlorophyta,Chlorophyta,Mamiellophyceae,Mamiellales,Mamiellaceae,Micromonas,0.897,0.00074,1280,autotroph,,no,CM,Medium,genus,Schneider2020,
+OTU353,norank,Dinoflagellata,Dinophyceae,Gymnodiniales,Kareniaceae,Gertia,0.897,0.00072,1419,mixotroph,,no,NA,Medium,family,Schneider2020,
+OTU400,norank,Dinoflagellata,Dinophyceae,Peridiniales,Pfiesteriaceae,Cryptoperidiniopsis,0.897,0.00069,1272,heterotroph,,no,NA,Low,class,Schneider2020,
+OTU542,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Thalassiosirales,Skeletonemataceae,Skeletonema,0.897,0.00063,884,autotroph,,no,NA,High,genus,Schneider2020,
+OTU567,norank,Bigyra,Bigyra,Thraustochytrida,Thraustochytriaceae,Aplanochytrium,0.897,0.00063,833,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU562,Discosea,Discosea,norank,Himatismenida,norank,Parvamoeba,0.897,0.00055,837,heterotroph,,no,NA,Low,genus,curated,naked amoeba; heterotrophic
+OTU682,Bacillariophyta,Bacillariophyta,Mediophyceae,Cymatosirales,Cymatosiraceae,Minutocellus,0.897,0.00055,665,autotroph,,no,NA,High,genus,Schneider2020,
+OTU627,norank,Cryptophyta,Cryptophyceae,Pyrenomonadales,Chroomonadaceae,Chroomonas,0.897,0.00049,740,autotroph,,no,NA,High,genus,Schneider2020,
+OTU1176,Foraminifera,Foraminifera,norank,Rotaliida,Candeinidae,Candeina,0.897,0.00026,326,mixotroph,,no,eSNCM,High,genus,Schneider2020,
+OTU158,norank,Cryptophyta,Cryptophyceae,Cryptomonadales,Hemiselmidaceae,Hemiselmis,0.862,0.00186,3177,autotroph,,no,NA,High,genus,Schneider2020,
+OTU494,Tubulinea,Tubulinea,Elardia,Arcellinida,Plagiopyxidae,Bullinularia,0.862,0.0017,981,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU263,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Thalassiosirales,Thalassiosiraceae,Thalassiosira,0.862,0.00144,1919,autotroph,,no,NA,High,genus,Schneider2020,
+OTU312,norank,Dinoflagellata,Dinophyceae,Gymnodiniales,Gymnodiniaceae,Gyrodiniellum,0.862,0.00134,1621,heterotroph,,no,NA,Low,family,Schneider2020,
+OTU249,Cercozoa,Cercozoa,Imbricatea,Euglyphida,Cyphoderiidae,Cyphoderia,0.862,0.0013,2047,autotroph,,no,NA,Low,class,Schneider2020,
+OTU325,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Chaetocerotales,Chaetocerotaceae,Chaetoceros,0.862,0.0012,1553,autotroph,,no,NA,High,genus,Schneider2020,
+OTU688,Ciliophora,Ciliophora,Spirotrichea,Sporadotrichida,Oxytrichidae,Oxytricha,0.862,0.00087,660,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU363,norank,Dinoflagellata,Dinophyceae,Syndiniales,Amoebophryaceae,Amoebophrya,0.862,0.00083,1374,heterotroph,,yes,NA,High,genus,Schneider2020,parasite; pooled into heterotroph
+OTU440,Discosea,Discosea,norank,Stygamoebida,norank,Stygamoeba,0.862,0.00075,1154,heterotroph,,no,NA,Low,genus,curated,naked amoeba; heterotrophic
+OTU583,norank,Dinoflagellata,Dinophyceae,Gonyaulacales,Lingulodiniaceae,Lingulodinium,0.862,0.00072,803,mixotroph,,no,CM,High,genus,Schneider2020,
+OTU453,norank,Dinoflagellata,Dinophyceae,Dinophysales,Dinophysaceae,Dinophysis,0.862,0.00071,1108,mixotroph,,no,pSNCM,Medium,genus,Schneider2020,
+OTU472,norank,Dinoflagellata,Dinophyceae,Gymnodiniales,Gymnodiniaceae,Paragymnodinium,0.862,0.00063,1034,mixotroph,,no,CM,High,genus,Schneider2020,
+OTU561,Euglenozoa,Euglenozoa,Euglenida,norank,norank,Rapaza,0.862,0.00059,837,mixotroph,,no,NA,Medium,genus,curated,Rapaza viridis; known mixotrophic euglenid
+OTU504,Cercozoa,Cercozoa,Thecofilosea,Ventricleftida,Ventrifissuridae,Ventrifissura,0.862,0.00058,958,heterotroph,,no,NA,Low,class,Schneider2020,
+OTU495,Ciliophora,Ciliophora,Oligohymenophorea,Peniculida,Frontoniidae,Frontonia,0.862,0.00055,973,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU565,Discosea,Discosea,norank,Longamoebia,norank,Coronamoeba,0.862,0.00054,834,heterotroph,,no,NA,Low,genus,curated,amoeba; heterotrophic
+OTU605,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,norank,Aulacoseiraceae,Aulacoseira,0.862,0.00053,777,autotroph,,no,NA,High,genus,Schneider2020,
+OTU555,norank,Cryptophyta,Cryptophyceae,Cryptomonadales,Cryptomonadaceae,Cryptomonas,0.862,0.0005,851,autotroph,,no,NA,High,genus,Schneider2020,
+OTU772,Ciliophora,Ciliophora,Litostomatea,Cyclotrichida,Mesodiniidae,Mesodinium,0.862,0.00043,575,mixotroph,,no,pSNCM,Medium,genus,Schneider2020,
+OTU691,Discosea,Discosea,norank,Longamoebia,Balamuthiidae,Balamuthia,0.862,0.0004,657,heterotroph,,no,NA,Low,genus,curated,free-living amoeba (opportunistic pathogen)
+OTU868,norank,Dinoflagellata,Dinophyceae,Prorocentrales,Prorocentraceae,Prorocentrum,0.862,0.0003,483,mixotroph,,no,CM,Medium,genus,Schneider2020,
+OTU1845,Bacillariophyta,Bacillariophyta,Mediophyceae,Cymatosirales,Cymatosiraceae,Minutocellus,0.862,0.00013,180,autotroph,,no,NA,High,genus,Schneider2020,
+OTU1950,Bacillariophyta,Bacillariophyta,Mediophyceae,Cymatosirales,Cymatosiraceae,Minutocellus,0.862,0.00012,170,autotroph,,no,NA,High,genus,Schneider2020,
+OTU98,Ciliophora,Ciliophora,Litostomatea,Pleurostomatida,Litonotidae,Epiphyllum,0.828,0.00508,5488,heterotroph,,no,NA,Low,class,Schneider2020,
+OTU120,Ciliophora,Ciliophora,Spirotrichea,Tintinnida,Tintinnidae,Eutintinnus,0.828,0.00257,4150,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU211,norank,Dinoflagellata,Dinophyceae,Gonyaulacales,Gonyaulacaceae,Spiniferites,0.828,0.0017,2448,mixotroph,,no,NA,Low,family,Schneider2020,
+OTU355,norank,Cryptophyta,Cryptophyceae,Cyathomonadacea,Goniomonadaceae,Goniomonas,0.828,0.00168,1394,heterotroph,,no,NA,High,genus,Cenci2018,Corrected from Schneider2020 class-level default (Cryptophyceae->autotroph); Goniomonas confirmed non-photosynthetic/heterotroph by genome (Cenci et al. 2018 doi:10.1186/s12915-018-0593-5)
+OTU340,Discosea,Discosea,norank,Stygamoebida,norank,Stygamoeba,0.828,0.00121,1471,heterotroph,,no,NA,Low,genus,curated,naked amoeba; heterotrophic
+OTU304,norank,Dinoflagellata,Dinophyceae,Syndiniales,Eudubosquellidae,Euduboscquella,0.828,0.00109,1683,heterotroph,,yes,NA,Low,class,Schneider2020,parasite; pooled into heterotroph
+OTU295,Ciliophora,Ciliophora,Spirotrichea,Sporadotrichida,Oxytrichidae,Protogastrostyla,0.828,0.00094,1729,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU424,Ciliophora,Ciliophora,Spirotrichea,Tintinnida,Codonellidae,Tintinnopsis,0.828,0.00081,1211,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU438,norank,Apusomonadida,norank,Apusomonadida,Apusomonadidae,Amastigomonas,0.828,0.0008,1161,heterotroph,,no,NA,Low,genus,curated,apusomonad; bacterivorous
+OTU415,norank,Rigifilida,norank,Rigifilida,norank,Micronuclearia,0.828,0.0008,1229,heterotroph,,no,NA,Low,genus,curated,nucleariid; heterotrophic
+OTU382,Euglenozoa,Euglenozoa,norank,Diplonemea,Diplonemidae,Diplonema,0.828,0.00076,1314,heterotroph,,no,NA,Low,genus,curated,Diplonemea; heterotrophic (Euglenozoa)
+OTU522,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Chaetocerotales,Chaetocerotaceae,Chaetoceros,0.828,0.00073,915,autotroph,,no,NA,High,genus,Schneider2020,
+OTU574,norank,Dinoflagellata,Dinophyceae,Gonyaulacales,Amphidomataceae,Azadinium,0.828,0.00067,825,autotroph,,no,NA,High,genus,Schneider2020,
+OTU450,norank,Cryptophyta,Cryptophyceae,Kathablepharidacea,Katablepharidaceae,Katablepharis,0.828,0.00066,1121,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU656,Euglenozoa,Euglenozoa,Kinetoplastea,Neobodonida,Rhynchomonadidae,Rhynchomonas,0.828,0.0006,698,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU658,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Chaetocerotales,Chaetocerotaceae,Chaetoceros,0.828,0.00058,693,autotroph,,no,NA,High,genus,Schneider2020,
+OTU614,norank,Telonemia,norank,Telonemida,norank,Telonema,0.828,0.00051,766,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU517,norank,Dinoflagellata,Dinophyceae,norank,norank,Theleodinium,0.828,0.00049,933,heterotroph,,no,NA,Low,class,Schneider2020,
+OTU581,Ciliophora,Ciliophora,Oligohymenophorea,Peniculida,Parameciidae,Paramecium,0.828,0.00048,808,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU1598,Foraminifera,Foraminifera,norank,Rotaliida,Bolivinitidae,Bolivina,0.828,0.00016,226,heterotroph,,no,NA,Low,genus,curated,benthic foraminiferan
+OTU2043,norank,Dinoflagellata,Dinophyceae,Peridiniales,Peridiniaceae,Scrippsiella,0.828,0.0001,158,mixotroph,,no,CM,Medium,genus,Schneider2020,
+OTU161,Ciliophora,Ciliophora,Spirotrichea,Choreotrichida,Strombidinopsidae,Parastrombidinopsis,0.793,0.00172,3134,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU411,norank,Dinoflagellata,Dinophyceae,Gymnodiniales,Kareniaceae,Gertia,0.793,0.00073,1232,mixotroph,,no,NA,Medium,family,Schneider2020,
+OTU386,norank,Dinoflagellata,Dinophyceae,Gymnodiniales,Gymnodiniaceae,Paragymnodinium,0.793,0.00072,1295,mixotroph,,no,CM,High,genus,Schneider2020,
+OTU409,norank,Dinoflagellata,Dinophyceae,Syndiniales,Amoebophryaceae,Amoebophrya,0.793,0.00071,1238,heterotroph,,yes,NA,High,genus,Schneider2020,parasite; pooled into heterotroph
+OTU540,Discosea,Discosea,norank,Stygamoebida,norank,Vermistella,0.793,0.00069,888,heterotroph,,no,NA,Low,genus,curated,amoeba; heterotrophic
+OTU520,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Chaetocerotales,Chaetocerotaceae,Chaetoceros,0.793,0.00067,924,autotroph,,no,NA,High,genus,Schneider2020,
+OTU477,Euglenozoa,Euglenozoa,norank,Diplonemea,Diplonemidae,Diplonema,0.793,0.00063,1025,heterotroph,,no,NA,Low,genus,curated,Diplonemea; heterotrophic (Euglenozoa)
+OTU457,norank,Dinoflagellata,Dinophyceae,Gonyaulacales,Protoceratiaceae,Pentaplacodinium,0.793,0.0006,1099,heterotroph,,no,NA,Low,class,Schneider2020,
+OTU667,norank,Bigyra,Bigyra,Oblongichytrida,norank,Oblongichytrium,0.793,0.00054,690,heterotroph,,no,NA,Low,genus,curated,Labyrinthulomycetes; osmotrophic/saprotrophic
+OTU488,norank,Choanoflagellata,Choanoflagellata,Acanthoecida,Stephanoecidae,Calliacantha,0.793,0.00051,1004,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU618,norank,Centrohelida,Centroplasthelida,Pterocystida,Pterocystidae,Chlamydaster,0.793,0.0005,757,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU765,Euglenozoa,Euglenozoa,Kinetoplastea,norank,norank,Papus,0.793,0.00041,587,heterotroph,,no,NA,Low,genus,curated,Kinetoplastea; heterotrophic
+OTU713,norank,Dinoflagellata,Dinophyceae,norank,norank,Theleodinium,0.793,0.0004,638,heterotroph,,no,NA,Low,class,Schneider2020,
+OTU815,norank,Bigyra,Bigyra,Thraustochytrida,Thraustochytriaceae,Aplanochytrium,0.793,0.00039,525,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU750,norank,Dinoflagellata,Dinophyceae,Blastodiniales,norank,Blastodinium,0.793,0.00035,605,heterotroph,,yes,NA,Low,class,Schneider2020,parasite; pooled into heterotroph
+OTU817,norank,Bigyra,Bigyra,Thraustochytrida,Thraustochytriaceae,Mucochytrium,0.793,0.00031,526,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU894,norank,Rigifilida,norank,Rigifilida,norank,Micronuclearia,0.793,0.0003,465,heterotroph,,no,NA,Low,genus,curated,nucleariid; heterotrophic
+OTU845,norank,Dinoflagellata,Dinophyceae,Thoracosphaerales,Thoracosphaeraceae,Stoeckeria,0.793,0.00029,504,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU955,norank,Dinoflagellata,Dinophyceae,Gymnodiniales,Gymnodiniaceae,Paragymnodinium,0.793,0.00023,416,mixotroph,,no,CM,High,genus,Schneider2020,
+OTU1630,norank,Dinoflagellata,Dinophyceae,Peridiniales,Peridiniaceae,Scrippsiella,0.793,0.00013,219,mixotroph,,no,CM,Medium,genus,Schneider2020,
+OTU2928,Foraminifera,Foraminifera,norank,Astrorhizida,Saccamminidae,Conqueria,0.793,6e-05,91,heterotroph,,no,NA,Low,genus,curated,benthic foraminiferan (Saccamminidae)
+OTU231,Ciliophora,Ciliophora,Spirotrichea,norank,Cyrtostrombidiidae,Cyrtostrombidium,0.759,0.00137,2188,mixotroph,,no,GNCM,High,genus,Schneider2020,
+OTU346,norank,Chrysophyta,Chrysophyceae,Chromulinales,Chromulinaceae,Pedospumella,0.759,0.00132,1446,mixotroph,,no,NA,Low,family,Schneider2020,
+OTU349,Discosea,Discosea,Flabellinia,Dactylopodida,Paramoebidae,Paramoeba,0.759,0.00132,1434,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU311,norank,Dinoflagellata,Dinophyceae,Gonyaulacales,Amphidomataceae,Azadinium,0.759,0.00097,1627,autotroph,,no,NA,High,genus,Schneider2020,
+OTU545,Tubulinea,Tubulinea,Elardia,Leptomyxida,Flabellulidae,Paraflabellula,0.759,0.00081,879,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU398,norank,Ichthyosporea,Ichthyosporea,Ichthyophonida,norank,Anurofeca,0.759,0.00077,1273,heterotroph,,yes,NA,Medium,genus,curated,Ichthyosporea; parasite; pooled into heterotroph
+OTU430,Cercozoa,Cercozoa,Thecofilosea,Ventricleftida,Ventrifissuridae,Ventrifissura,0.759,0.00076,1194,heterotroph,,no,NA,Low,class,Schneider2020,
+OTU429,Ciliophora,Ciliophora,Spirotrichea,norank,Tontoniidae,Pseudotontonia,0.759,0.00075,1197,mixotroph,,no,GNCM,High,genus,Schneider2020,
+OTU529,norank,Dinoflagellata,Dinophyceae,Suessiales,norank,Dactylodinium,0.759,0.00069,901,heterotroph,,no,NA,Low,class,Schneider2020,
+OTU584,Euglenozoa,Euglenozoa,Kinetoplastea,Neobodonida,norank,Rhynchobodo,0.759,0.00065,803,heterotroph,,no,NA,Low,genus,curated,Kinetoplastea; heterotrophic
+OTU502,Bacillariophyta,Bacillariophyta,Mediophyceae,Lithodesmiales,Lithodesmiaceae,Ditylum,0.759,0.00064,969,autotroph,,no,NA,High,genus,Schneider2020,
+OTU818,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Rhizosoleniales,Rhizosoleniaceae,Guinardia,0.759,0.00058,526,autotroph,,no,NA,High,genus,Schneider2020,
+OTU557,Euglenozoa,Euglenozoa,norank,Diplonemea,Diplonemidae,Diplonema,0.759,0.00056,851,heterotroph,,no,NA,Low,genus,curated,Diplonemea; heterotrophic (Euglenozoa)
+OTU531,norank,Cryptophyta,Cryptophyceae,Cryptomonadales,Hemiselmidaceae,Hemiselmis,0.759,0.00052,898,autotroph,,no,NA,High,genus,Schneider2020,
+OTU616,Discosea,Discosea,Flabellinia,Dactylopodida,Vexilliferidae,Pseudoparamoeba,0.759,0.00049,762,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU684,Evosea,Evosea,Eumycetozoa,Dictyosteliales,Raperosteliaceae,Raperostelium,0.759,0.00049,664,heterotroph,,no,NA,Low,genus,curated,dictyostelid; predatory/saprotrophic
+OTU582,Tubulinea,Tubulinea,Echinamoebida,norank,Echinamoebidae,Echinamoeba,0.759,0.00049,809,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU623,norank,Apusomonadida,norank,Apusomonadida,Apusomonadidae,Amastigomonas,0.759,0.00047,745,heterotroph,,no,NA,Low,genus,curated,apusomonad; bacterivorous
+OTU697,Euglenozoa,Euglenozoa,norank,Diplonemea,Diplonemidae,Diplonema,0.759,0.00042,653,heterotroph,,no,NA,Low,genus,curated,Diplonemea; heterotrophic (Euglenozoa)
+OTU666,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Chaetocerotales,Chaetocerotaceae,Chaetoceros,0.759,0.00041,691,autotroph,,no,NA,High,genus,Schneider2020,
+OTU824,norank,Cryptophyta,Cryptophyceae,Cyathomonadacea,Goniomonadaceae,Goniomonas,0.759,0.0004,519,heterotroph,,no,NA,High,genus,Cenci2018,Corrected from Schneider2020 class-level default (Cryptophyceae->autotroph); Goniomonas confirmed non-photosynthetic/heterotroph by genome (Cenci et al. 2018 doi:10.1186/s12915-018-0593-5)
+OTU751,Cercozoa,Cercozoa,Imbricatea,Euglyphida,Paulinellidae,Paulinella,0.759,0.00039,605,autotroph,,no,NA,High,genus,Schneider2020,
+OTU927,Euglenozoa,Euglenozoa,Kinetoplastea,Neobodonida,norank,Neobodo,0.759,0.00037,443,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU806,Ciliophora,Ciliophora,Spirotrichea,Choreotrichida,Strombidinopsidae,Strombidinopsis,0.759,0.00031,535,heterotroph,,no,NA,Medium,family,Schneider2020,
+OTU839,Euglenozoa,Euglenozoa,Kinetoplastea,norank,norank,Papus,0.759,0.0003,508,heterotroph,,no,NA,Low,genus,curated,Kinetoplastea; heterotrophic
+OTU1004,norank,Chromerida,norank,norank,Chromeraceae,Chromera,0.759,0.00028,397,autotroph,,no,NA,Medium,genus,curated,Chromera velia; photosynthetic alveolate
+OTU1091,Euglenozoa,Euglenozoa,norank,Diplonemea,Diplonemidae,Diplonema,0.759,0.00025,354,heterotroph,,no,NA,Low,genus,curated,Diplonemea; heterotrophic (Euglenozoa)
+OTU1163,norank,Dinoflagellata,Dinophyceae,Gonyaulacales,Pyrocystaceae,Alexandrium,0.759,0.0002,330,mixotroph,,no,CM,Medium,genus,Schneider2020,
+OTU1343,Haptophyta,Haptophyta,norank,Isochrysidales,Isochrysidaceae,Chrysotila,0.759,0.00017,282,autotroph,,no,NA,High,genus,Schneider2020,
+OTU1628,norank,Dinoflagellata,Dinophyceae,Thoracosphaerales,Thoracosphaeraceae,Stoeckeria,0.759,0.00013,219,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU2515,Bacillariophyta,Bacillariophyta,Fragilariophyceae,Rhaponeidales,Rhaphoneidaceae,Rhaphoneis,0.759,8e-05,113,autotroph,,no,NA,High,genus,Schneider2020,
+OTU83,Ciliophora,Ciliophora,Spirotrichea,norank,Strombidiidae,Spirostrombidium,0.724,0.0034,6813,mixotroph,,no,GNCM,High,genus,Schneider2020,
+OTU192,Euglenozoa,Euglenozoa,Kinetoplastea,Neobodonida,norank,Neobodo,0.724,0.00268,2662,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU310,Euglenozoa,Euglenozoa,Kinetoplastea,Neobodonida,norank,Neobodo,0.724,0.00261,1634,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU117,norank,Dinoflagellata,Dinophyceae,Thoracosphaerales,Thoracosphaeraceae,Stoeckeria,0.724,0.00239,4255,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU173,Evosea,Evosea,Variosea,Protosteliida,Protosteliaceae,Schoutedamoeba,0.724,0.00228,2954,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU239,norank,Dinoflagellata,Dinophyceae,Gonyaulacales,Gonyaulacaceae,Gonyaulax,0.724,0.00143,2148,autotroph,,no,CM,Medium,genus,Schneider2020,
+OTU500,Ciliophora,Ciliophora,Spirotrichea,Choreotrichida,Strobilidiidae,Rimostrombidium,0.724,0.00084,972,heterotroph,,no,NA,Low,family,Schneider2020,
+OTU532,Euglenozoa,Euglenozoa,Euglenida,Petalomonadida,Sphenomonadidae,Sphenomonas,0.724,0.00076,898,heterotroph,,no,NA,Low,genus,curated,osmotrophic euglenid
+OTU418,Discosea,Discosea,Flabellinia,Dactylopodida,Paramoebidae,Paramoeba,0.724,0.00073,1218,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU436,Cercozoa,Cercozoa,Imbricatea,Euglyphida,Paulinellidae,Paulinella,0.724,0.00069,1166,autotroph,,no,NA,High,genus,Schneider2020,
+OTU547,norank,Bigyra,Bigyra,Oblongichytrida,norank,Oblongichytrium,0.724,0.00068,874,heterotroph,,no,NA,Low,genus,curated,Labyrinthulomycetes; osmotrophic/saprotrophic
+OTU514,norank,Chrysophyta,Chrysophyceae,Chromulinales,Dinobryaceae,Poteriospumella,0.724,0.00063,941,mixotroph,,no,NA,Low,family,Schneider2020,
+OTU552,norank,Dinoflagellata,Dinophyceae,Peridiniales,Protoperidiniaceae,Protoperidinium,0.724,0.00062,858,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU592,norank,Telonemia,norank,Telonemida,norank,Telonema,0.724,0.00054,791,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU630,norank,Centrohelida,Centroplasthelida,Pterocystida,Pterocystidae,Chlamydaster,0.724,0.00047,732,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU782,Euglenozoa,Euglenozoa,norank,Diplonemea,Diplonemidae,Rhynchopus,0.724,0.00044,558,heterotroph,,no,NA,Low,genus,curated,Diplonemea; heterotrophic
+OTU958,Endomyxa,Endomyxa,norank,Vampyrellida,norank,Thalassomyxa,0.724,0.00041,415,heterotroph,,no,NA,Low,genus,curated,reticulose amoeba; heterotrophic
+OTU699,norank,Apusomonadida,norank,Apusomonadida,Apusomonadidae,Amastigomonas,0.724,0.00037,651,heterotroph,,no,NA,Low,genus,curated,apusomonad; bacterivorous
+OTU763,Discosea,Discosea,Flabellinia,norank,Vannellidae,Vannella,0.724,0.00036,587,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU843,Bacillariophyta,Bacillariophyta,Bacillariophyceae,Naviculales,Naviculaceae,Navicula,0.724,0.00036,502,autotroph,,no,NA,High,genus,Schneider2020,
+OTU853,Endomyxa,Endomyxa,norank,Vampyrellida,Leptophryidae,Vernalophrys,0.724,0.00035,492,heterotroph,,no,NA,Low,genus,curated,Cercozoa (Leptophryidae); heterotrophic
+OTU668,norank,Dinoflagellata,Dinophyceae,Gonyaulacales,Gonyaulacaceae,Spiniferites,0.724,0.00035,689,mixotroph,,no,NA,Low,family,Schneider2020,
+OTU725,Discosea,Discosea,Flabellinia,Dactylopodida,Paramoebidae,Paramoeba,0.724,0.00035,626,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU717,norank,Dinoflagellata,Dinophyceae,Suessiales,Suessiaceae,Leiocephalium,0.724,0.00035,634,mixotroph,,no,NA,Medium,family,Schneider2020,
+OTU898,norank,Dinoflagellata,Dinophyceae,Syndiniales,Amoebophryaceae,Amoebophrya,0.724,0.0003,462,heterotroph,,yes,NA,High,genus,Schneider2020,parasite; pooled into heterotroph
+OTU944,Euglenozoa,Euglenozoa,Kinetoplastea,Neobodonida,norank,Neobodo,0.724,0.00028,428,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU966,norank,Centrohelida,Centroplasthelida,Pterocystida,norank,Oxnerella,0.724,0.00028,409,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU1035,Euglenozoa,Euglenozoa,norank,Diplonemea,Diplonemidae,Rhynchopus,0.724,0.00024,377,heterotroph,,no,NA,Low,genus,curated,Diplonemea; heterotrophic
+OTU1019,Discosea,Discosea,Flabellinia,norank,Vannellidae,Vannella,0.724,0.00023,388,heterotroph,,no,NA,Low,class,curated,class-default(Adl2019)
+OTU1269,Bacillariophyta,Bacillariophyta,Coscinodiscophyceae,Thalassiosirales,Skeletonemataceae,Skeletonema,0.724,0.00021,299,autotroph,,no,NA,High,genus,Schneider2020,
+OTU1333,norank,Dinoflagellata,Dinophyceae,Prorocentrales,Prorocentraceae,Prorocentrum,0.724,0.00017,285,mixotroph,,no,CM,Medium,genus,Schneider2020,
+OTU1522,norank,Dinoflagellata,Dinophyceae,Thoracosphaerales,Thoracosphaeraceae,Stoeckeria,0.724,0.00014,239,heterotroph,,no,NA,High,genus,Schneider2020,
+OTU2057,Bacillariophyta,Bacillariophyta,Fragilariophyceae,Rhaponeidales,Rhaphoneidaceae,Rhaphoneis,0.724,0.0001,156,autotroph,,no,NA,High,genus,Schneider2020,
+OTU2,norank,Dinoflagellata,Dinophyceae,Gonyaulacales,Pyrocystaceae,Alexandrium,0.69,0.05533,131380,mixotroph,,no,CM,Medium,genus,Schneider2020,
