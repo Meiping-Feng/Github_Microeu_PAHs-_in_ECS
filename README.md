@@ -24,7 +24,7 @@ results/     Statistics behind the figures, tables and text, as CSV
 | `Fig7_CommunityAssembly.R` | Fig. 7, specificity-occupancy, niche breadth, NST |
 | `SI_analyses.R` | Fig. S4; Tables S2, S3, S4 (diversity); original partial RDA; leave-one-station-out check |
 | `SI_covariates.R` | Tables S5 and S6: PAH fractions, all environmental variables, variation partitioning |
-| `SI_sensitivity.R` | Table S4 (core shares); genus-level labels only; dominant mixotroph genera removed |
+| `SI_sensitivity.R` | Table S4 (core shares); genus-level labels only (incl. niche breadth); dominant mixotroph genera removed |
 | `SI_assembly_checks.R` | Equal station numbers for specialists, simulated neutral cores, NST by PAH group (run after `Fig7_CommunityAssembly.R`) |
 | `plot_FigS2_S3.py` | Figs. S2 and S3 (run after `SI_analyses.R`) |
 

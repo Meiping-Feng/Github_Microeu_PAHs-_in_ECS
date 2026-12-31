@@ -2,6 +2,7 @@
 #  SI_sensitivity.R -- Sensitivity of the core and mixotroph results.
 #
 #    si_genus_level_labels          only OTUs whose trophic mode was assigned at genus level
+#    si_genus_level_niche_breadth   niche breadth of the trophic groups with these OTUs only
 #    si_core_fraction               core and core-mixotroph shares of all reads (Table S4)
 #    si_core_fraction_correlations  these shares vs PAHs, Spearman
 #    si_mixotroph_dominance         Scrippsiella (and Alexandrium) reads removed
@@ -77,3 +78,16 @@ dom <- do.call(rbind, lapply(names(removed), function(n) do.call(rbind, lapply(c
   data.frame(removed = n, removed_from_denominator = dt, rho = r[["rho"]], p = r[["p"]])
 }))))
 write_res(dom, "si_mixotroph_dominance")
+
+# ---- D. Niche breadth with genus-level labels only -----------------------------------
+# Same tests as Fig. 7b.
+nb <- do.call(rbind, lapply(c("all_labels", "genus_level_only"), function(lab) {
+  nd <- CORE$niche[if (lab == "all_labels") rep(TRUE, length(keep)) else keep, ]
+  pw <- pairwise.wilcox.test(nd$B, nd$type, p.adjust.method = "BH")$p.value
+  med <- tapply(nd$B, nd$type, median)
+  data.frame(labels = lab, kruskal_p = kruskal.test(B ~ type, data = nd)$p.value,
+             median_autotroph = med[["autotroph"]], median_heterotroph = med[["heterotroph"]],
+             median_mixotroph = med[["mixotroph"]],
+             auto_hetero_p_BH = pw["heterotroph", "autotroph"])
+}))
+write_res(nb, "si_genus_level_niche_breadth")
